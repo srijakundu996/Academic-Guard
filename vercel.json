@@ -1,0 +1,32 @@
+{
+  "functions": {
+    "src/superbase/functions/analyze-document/index.ts": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/functions/v1/(.*)",
+      "destination": "/api/functions/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/functions/v1/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "authorization, x-client-info, apikey, content-type"
+        }
+      ]
+    }
+  ]
+}
